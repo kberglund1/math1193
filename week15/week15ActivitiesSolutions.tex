@@ -148,9 +148,23 @@ Let \(f(x) = 2^{x - 5} - 5\).
         \item Let's apply our technique for finding inverse functions: switching inputs and outputs, then solving.
         \begin{align*}
             y & = 2^{x - 5} - 5 \\
-            x & = 2^{y = 5} - 5 \\
-            
+            x & = 2^{y - 5} - 5 \\
+            x + 5 & = 2^{y - 5} \\
+            \log_2(x + 5) & = \log_2(2^{y - 5}) \\
+            \log_2(x + 5) & = y - 5 \\
+            \log_2(x + 5) + 5 & = y \\
+            f^{-1}(x) & = \log_2(x + 5) + 5
         \end{align*}
+
+        \item The range of \(f\) is the domain of \(f^{-1}\). To find the domain of a functions containing a logarithm, we set the input of the logarithm
+        greater than 0. This is because the domain of \(\log_b(x)\) is \((0, \infty)\). 
+
+        \begin{align*}
+            x + 5 & > 0 \\
+            x > -5
+        \end{align*}
+        In interval notation, the domain of \(f^{-1}\) is \((-5, \infty)\). Therefore, the range of \(f\) is also \((-5, \infty)\).
+
     \end{enumerate}
 \end{explanation}
 \end{problem}
@@ -158,14 +172,40 @@ Let \(f(x) = 2^{x - 5} - 5\).
 \begin{problem}
 \(b\) is a mystery positive number, and so are \(w\), \(x\), \(y\), and \(z\). 
 
-All we know is that \(\log_b(w) \approx 0.70\), \(\log_b(x) \approx 0.47\),
+All we know is that \(\log_b(w) \approx 0.40\), \(\log_b(x) \approx 0.47\),
 \(\log_b(y) \approx 0.57\), and \(\log_b(z) \approx 0.70\).
 
 Find an approximation of \(\log_b\left(\frac{xy}{\sqrt{wz^3}}\right)\).
+
+\begin{explanation}
+    We can expand using log rules as follows:
+    \begin{align*}
+        \log_b\left(\frac{xy}{\sqrt{wz^3}}\right) & = \log_b(xy) - \log_b\left(\sqrt{wz^3}\right) \\
+        & = \log_b(x) + \log_b(y) - \log_b\left(\sqrt{w}\sqrt{z^3}\right) \\
+        & = \log_b(x) + \log_b(y) - \left[\log_b\left(\sqrt{w}\right) + \log_b\left(\sqrt{z^3}\right)\right] \\
+        & = \log_b(x) + \log_b(y) - \log_b\left(\sqrt{w}\right) - \log_b\left(\sqrt{z^3}\right) \\
+        & = \log_b(x) + \log_b(y) - \log_b\left(w^{1/2}\right) - \log_b\left(\left(z^3\right)^{1/2}\right) \\
+        & = \log_b(x) + \log_b(y) - \frac{1}{2}\log_b(w) - \log_b\left(\left(z^3\right)^{1/2}\right) \\
+        & = \log_b(x) + \log_b(y) - \frac{1}{2}\log_b(w) - \log_b\left(z^{3/2}\right) \\
+        & = \log_b(x) + \log_b(y) - \frac{1}{2}\log_b(w) - \frac{3}{2}\log_b\left(z\right) \\
+    \end{align*}
+
+    The key things to remember are to distribute minus signs and that \(n\)th roots are \(1/n\) powers.
+
+    Plugging in our known values, we obtain \(\approx 0.47 + 0.57 - \frac{1}{2} 0.40 - \frac{3}{2} 0.70\). The final answer isn't so important, so I've omitted that calculation.
+
+\end{explanation}
 \end{problem}
 
 \begin{problem}
 Let \(g(x) = \ln(|x - 1| - 1)\). Find the domain of \(g\).
+
+\begin{explanation}
+    Remember that in the function \(\ln(x)\) only positive numbers are allowed to be plugged in (the domain is \((0, \infty)\)). 
+
+    With this in mind, we know that \(|x - 1| - 1 > 0\) must be true. Solving this, we see that \(|x - 1| > 1\). This means that 
+    \(x - 1 > 1\) or \(x - 1 < -1\). Solving those, we see that \(x > 2\) or \(x < 0\). In interval notation, this set is \((-\infty, 0) \cup (2, \infty)\).
+\end{explanation}
 \end{problem}
 
 \end{document}
